@@ -9,8 +9,15 @@ terraform {
   }
 }
 
+# Vault-side names (Vault policy, cert role, Consul secret role, Consul ACL
+# policy) get the app- prefix, so the apps CI role can only touch app-* paths.
+# Consul KV/service rules and secret/<name>/* keep the bare name.
+locals {
+  vault_name = "app-${var.name}"
+}
+
 resource "vault_policy" "policy" {
-  name = var.name
+  name = local.vault_name
 
   policy = <<EOT
 # DEFAULT
@@ -19,7 +26,7 @@ path "${var.secret_mount_path}/consul/encrypt_key" {
 }
 
 # APP SPECIFIC
-path "${var.consul_mount_path}/creds/${var.name}" {
+path "${var.consul_mount_path}/creds/${local.vault_name}" {
   capabilities = ["read"]
 }
 
@@ -33,7 +40,7 @@ EOT
 }
 
 resource "consul_acl_policy" "policy" {
-  name  = var.name
+  name  = local.vault_name
   rules = <<-RULE
 # DEFAULT
 # Allow listing all kvs
