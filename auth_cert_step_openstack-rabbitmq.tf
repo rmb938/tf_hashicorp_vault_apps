@@ -31,4 +31,10 @@ path "pki_openstack_rabbitmq_cluster_intermediate/issue/user-cli" {
   capabilities = ["update"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-rabbitmq" {
+  policy = "write"
+}
+RULE
 }

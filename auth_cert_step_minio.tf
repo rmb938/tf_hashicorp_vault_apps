@@ -18,5 +18,8 @@ module "minio" {
 service_prefix "garage-" {
   policy = "write"
 }
+service "prometheus-haproxy-garage" {
+  policy = "write"
+}
 RULE
 }

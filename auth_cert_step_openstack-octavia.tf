@@ -33,4 +33,10 @@ path "${local.secret_mount_path}/openstack-keystone/service-users/octavia" {
   capabilities = ["read"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-octavia" {
+  policy = "write"
+}
+RULE
 }

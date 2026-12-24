@@ -33,4 +33,10 @@ path "${local.secret_mount_path}/openstack-keystone/service-users/neutron" {
   capabilities = ["read"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-neutron" {
+  policy = "write"
+}
+RULE
 }
