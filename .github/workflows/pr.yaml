@@ -63,7 +63,10 @@ jobs:
         run: terraform init
 
       - name: Terraform Plan
-        run: terraform plan -out tfplan
+        # -lock=false: only the `apply` environment may write to the GCS state bucket, so PR plans
+        # can't take the state lock. Reading without it is safe: GCS writes are atomic, and the main
+        # apply plans again under the lock.
+        run: terraform plan -lock=false -out tfplan
 
       # https://github.com/hashicorp/vault-action/issues/427
       - name: Revoke Vault Token
