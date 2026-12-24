@@ -27,4 +27,10 @@ path "${local.secret_mount_path}/openstack-keystone/service-users/glance" {
   capabilities = ["read"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-glance-api" {
+  policy = "write"
+}
+RULE
 }

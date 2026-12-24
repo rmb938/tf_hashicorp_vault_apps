@@ -13,4 +13,13 @@ module "clickhouse" {
   token_bound_cidrs = [
     "192.168.23.103/32",
   ]
+
+  consul_policy_extra = <<-RULE
+service "prometheus-clickhouse-keeper" {
+  policy = "write"
+}
+service "prometheus-clickhouse-server" {
+  policy = "write"
+}
+RULE
 }

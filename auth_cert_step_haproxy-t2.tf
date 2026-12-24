@@ -21,4 +21,10 @@ path "pki_step_x5c_haproxy_intermediate/issue/*" {
   capabilities = ["update"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-t2" {
+  policy = "write"
+}
+RULE
 }
