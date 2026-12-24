@@ -26,8 +26,8 @@ resource "vault_cert_auth_backend_role" "role" {
 
   backend = var.step_cert_auth_path
 
-  name         = var.name
-  display_name = var.name
+  name         = module.app.vault_name
+  display_name = module.app.vault_name
 
   certificate = file("/usr/local/share/ca-certificates/smallstep-homelab-prod.crt")
 
@@ -45,7 +45,7 @@ resource "vault_consul_secret_backend_role" "role" {
 
   backend = var.consul_mount_path
 
-  name = var.name
+  name = module.app.vault_name
 
   consul_policies = [
     module.app.consul_acl_policy_name
