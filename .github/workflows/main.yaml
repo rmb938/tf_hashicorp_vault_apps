@@ -62,8 +62,10 @@ jobs:
           method: jwt
           path: jwt-gha
           exportToken: true
+          # Short-lived Consul management token (global-management, 1h TTL) instead of the static
+          # one; its lease is revoked with the Vault token at the end of the job.
           secrets: |
-            secret/consul/management_token key | CONSUL_HTTP_TOKEN ;
+            consul/creds/gha_rmb938_tf_hashicorp_vault_apps token | CONSUL_HTTP_TOKEN ;
 
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
