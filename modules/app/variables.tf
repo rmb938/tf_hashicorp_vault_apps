@@ -22,6 +22,10 @@ variable "consul_policy_extra" {
   type = string
 }
 
+output "vault_name" {
+  value = local.vault_name
+}
+
 output "vault_policy_name" {
   value = vault_policy.policy.name
 }
