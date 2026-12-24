@@ -67,10 +67,12 @@ service "prometheus-node-exporter" {
 key_prefix "${var.name}/" {
   policy = "write"
 }
-# Exact name plus "<app>-", so app "en" can't register "ente" services.
+# The app's own service, exact match only.
 service "${var.name}" {
   policy = "write"
 }
+# The app's other services, "<app>-*". The dash keeps app "en" from
+# registering "ente" services.
 service_prefix "${var.name}-" {
   policy = "write"
 }
