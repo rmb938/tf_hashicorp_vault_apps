@@ -49,12 +49,14 @@ jobs:
         with:
           url: https://hashi-vault-1.us-homelab1.hl.rmb938.me:8200
           caCertificate: ${{ env.STEP_CA }}
-          role: gha_rmb938_tf_hashicorp_vault_apps
+          role: gha_rmb938_tf_hashicorp_vault_apps_plan
           method: jwt
           path: jwt-gha
           exportToken: true
+          # Short-lived read-only Consul token (builtin/global-read-only); its lease is
+          # revoked with the Vault token at the end of the job.
           secrets: |
-            secret/consul/management_token key | CONSUL_HTTP_TOKEN ;
+            consul/creds/gha_rmb938_tf_hashicorp_vault_apps_plan token | CONSUL_HTTP_TOKEN ;
 
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
