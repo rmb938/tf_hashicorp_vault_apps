@@ -43,14 +43,6 @@ resource "consul_acl_policy" "policy" {
   name  = local.vault_name
   rules = <<-RULE
 # DEFAULT
-# Allow listing all kvs
-key_prefix "" {
-  policy = "list"
-}
-# Allow reading all kvs
-key_prefix "" {
-  policy = "read"
-}
 # Allow reading all nodes
 node_prefix "" {
   policy = "read"
@@ -63,16 +55,23 @@ service_prefix "" {
 session_prefix "" {
     policy = "write"
 }
-# Allow all apps to register prometheus exporters
-service_prefix "prometheus-" {
+# Every VM runs node-exporter. Other prometheus-* exporters are app-specific
+# and go in the app's consul_policy_extra as exact service rules.
+service "prometheus-node-exporter" {
   policy = "write"
 }
 
 # APP SPECIFIC
-key_prefix "${var.name}" {
+# KV only under "<app>/" (patroni namespace + databases, RabbitMQ startup lock).
+# write includes list and read.
+key_prefix "${var.name}/" {
   policy = "write"
 }
-service_prefix "${var.name}" {
+# Exact name plus "<app>-", so app "en" can't register "ente" services.
+service "${var.name}" {
+  policy = "write"
+}
+service_prefix "${var.name}-" {
   policy = "write"
 }
 

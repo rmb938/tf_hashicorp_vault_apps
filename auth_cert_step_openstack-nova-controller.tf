@@ -30,4 +30,10 @@ path "${local.secret_mount_path}/openstack-keystone/service-users/nova-controlle
   capabilities = ["read"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-nova" {
+  policy = "write"
+}
+RULE
 }
