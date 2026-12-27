@@ -41,4 +41,10 @@ path "pki_openstack_postgres_intermediate/issue/user-rewind" {
   capabilities = ["update"]
 }
 EOT
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-postgres" {
+  policy = "write"
+}
+RULE
 }

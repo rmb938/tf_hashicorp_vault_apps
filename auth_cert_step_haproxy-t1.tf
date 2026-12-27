@@ -15,4 +15,10 @@ module "haproxy-t1" {
     "192.168.23.47/32",
     "192.168.23.48/32",
   ]
+
+  consul_policy_extra = <<-RULE
+service "prometheus-haproxy-t1" {
+  policy = "write"
+}
+RULE
 }
