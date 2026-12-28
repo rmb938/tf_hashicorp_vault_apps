@@ -60,6 +60,11 @@ session_prefix "" {
 service "prometheus-node-exporter" {
   policy = "write"
 }
+# Every VM also runs fluent-bit, registered so Prometheus scrapes its
+# metrics endpoint (:2020).
+service "fluent-bit" {
+  policy = "write"
+}
 
 # APP SPECIFIC
 # KV only under "<app>/" (patroni namespace + databases, RabbitMQ startup lock).
