@@ -2,11 +2,11 @@ terraform {
   required_providers {
     vault = {
       source  = "hashicorp/vault"
-      version = "4.5.0"
+      version = "5.14.0"
     }
     consul = {
       source  = "hashicorp/consul"
-      version = "2.21.0"
+      version = "2.24.0"
     }
   }
 
